@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia — LGP Tradutor</title>
+    <link rel="icon" type="image/x-icon" href="./libras.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --surface: #13131a;
+        --card: #1a1a24;
+        --border: #2a2a3a;
+        --accent: #00e5a0;
+        --accent2: #7c5cfc;
+        --text: #f0f0f5;
+        --muted: #6b6b80;
+        --danger: #ff4f6a;
+        --warn: #ffb830;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Rubik", sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        padding: 1.5rem 0 3rem;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 60% 40% at 80% 10%, rgba(124,92,252,0.12) 0%, transparent 60%),
+          radial-gradient(ellipse 50% 35% at 10% 90%, rgba(0,229,160,0.08) 0%, transparent 60%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+      header {
+        padding: 1.25rem 0 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+      }
+
+      
+
+      header h1 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      header p {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-family: 'DM Mono', monospace;
+        margin-top: 2px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 0.72rem 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn:hover {
+        border-color: var(--accent2);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(124, 92, 252, 0.16);
+      }
+
+      .panel {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem;
+      }
+
+      .card-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .card-title span { font-size: 1rem; }
+
+      .steps {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .steps li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        font-size: 0.82rem;
+        color: #c0c0d0;
+        line-height: 1.5;
+      }
+
+      .steps li::before {
+        content: '→';
+        color: var(--accent2);
+        flex-shrink: 0;
+        font-family: 'DM Mono', monospace;
+      }
+
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+
+      .guide-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .guide-card h3 {
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .guide-card p {
+        font-size: 0.77rem;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .guide-card a {
+        color: var(--accent2);
+        font-size: 0.75rem;
+        font-family: 'DM Mono', monospace;
+        word-break: break-all;
+      }
+
+      .alphabet-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+      }
+
+      .letter-chip {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 0.5rem;
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--muted);
+        cursor: default;
+        transition: all 0.2s;
+      }
+
+      .letter-chip:hover {
+        border-color: var(--accent2);
+        color: var(--accent2);
+      }
+
+      @media (max-width: 760px) {
+        .wrap { padding: 0 1rem 3rem; }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 1.2rem 0 1rem;
+        }
+        header h1 { font-size: 1.2rem; }
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .guide-grid { grid-template-columns: 1fr; }
+        .alphabet-grid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+      }
+
+      @media (max-width: 480px) {
+        .wrap { padding: 0 0.8rem 2.5rem; }
+        .card { padding: 1rem; }
+        .guide-card { padding: 0.95rem; }
+        .letter-chip { padding: 0.4rem; font-size: 1rem; }
+      }
+    </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo-mark">
+        <img src="./libras.ico" alt="Logo" width="45" height="45">
+      </div>
+      <div>
+        <h1>Guia de treino para o Tradutor LGP</h1>
+        <p>Passo a passo para criar um modelo com Teachable Machine</p>
+      </div>
+    </header>
+
+    <button class="btn" onclick="location.href='index.html'">← Voltar ao Início</button>
+
+    <div id="panel-guide" class="panel">
+
+    <div class="card">
+      <div class="card-title"><span>🎓</span> Como usar o Teachable Machine — Passo a Passo</div>
+      <ul class="steps" style="gap:0.6rem;">
+        <li>Abre <strong><a href="https://teachablemachine.withgoogle.com">teachablemachine.withgoogle.com</a></strong> no Chrome</li>
+        <li>Clica em <strong>"Get Started"</strong> → <strong>"Image Project"</strong> → <strong>"Standard image model"</strong></li>
+        <li>Cada <strong>"Class"</strong> é uma letra ou palavra. Muda o nome clicando no título (ex: "Class 1" → "A")</li>
+        <li>Dentro de cada classe, clica em <strong>"Webcam"</strong> e mantém premido o botão para tirar fotos (mínimo 50)</li>
+        <li>Adiciona uma classe chamada <strong>"Nenhum"</strong> e tira fotos sem fazer nenhum gesto</li>
+        <li>Quando tiveres todas as classes, clica em <strong>"Train Model"</strong> no painel central</li>
+        <li>Aguarda o treino. Depois testa no painel "Preview" à direita</li>
+        <li>Se estiver bom: <strong>"Export Model"</strong> → <strong>"Tensorflow.js"</strong> → <strong>"Upload (shareable link)"</strong> → copia o URL</li>
+        <li>Cola esse URL no separador <strong>"Tradutor"</strong> desta app e clica "Carregar"</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🖼</span> Recursos de Imagens para Treino</div>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>Alfabeto Manual LGP</h3>
+          <p>Imagens do alfabeto gestual português para usar como dados adicionais de treino.</p>
+          <a href="https://www.infopedia.pt/dicionarios/lingua-gestual" target="_blank">Infopédia — LGP</a>
+        </div>
+        <div class="guide-card">
+          <h3>Dataset ASL (Kaggle)</h3>
+          <p>Dataset grande de língua gestual americana. Útil para praticar, mesmo não sendo LGP.</p>
+          <a href="https://www.kaggle.com/datasets/grassknoted/asl-alphabet" target="_blank">kaggle.com (requer conta)</a>
+        </div>
+        <div class="guide-card">
+          <h3>Associação Portuguesa Surdos</h3>
+          <p>Materiais oficiais e vídeos de referência em LGP.</p>
+          <a href="https://www.aps.pt" target="_blank">aps.pt</a>
+        </div>
+        <div class="guide-card">
+          <h3>Spread the Sign</h3>
+          <p>Dicionário de gestos em vídeo, inclui LGP.</p>
+          <a href="https://www.spreadthesign.com/pt.pt/search/" target="_blank">spreadthesign.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🔤</span> Alfabeto Manual Português (Dactilologia)</div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:0.5rem;">Começa por treinar estas letras. Sugere-se começar com A, B, C, D, E.</p>
+      <div class="alphabet-grid" id="alpha-grid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>✅</span> Boas Práticas para um Modelo Preciso</div>
+      <ul class="steps" style="gap:0.7rem;">
+        <li><strong>Quantidade:</strong> Pelo menos 50 fotos por classe. 100+ é melhor.</li>
+        <li><strong>Variedade de fundo:</strong> Tira fotos com fundo branco, fundo escuro, fundo com janela, etc.</li>
+        <li><strong>Variedade de luz:</strong> Com luz artificial, perto de janela, luz fraca.</li>
+        <li><strong>Ambas as mãos:</strong> Mão direita E mão esquerda, se possível.</li>
+        <li><strong>Vários alunos:</strong> Se dois alunos fotografam o mesmo gesto, o modelo generaliza melhor.</li>
+        <li><strong>Classe "Nenhum":</strong> Obrigatória! Sem ela, o modelo tenta sempre detetar algo.</li>
+        <li><strong>Iteração:</strong> Se o modelo erra sempre numa letra, adiciona mais fotos dessa letra e re-treina.</li>
+      </ul>
+    </div>
+
+  </div>
+  </div>
+</body>
+</html>
